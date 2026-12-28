@@ -8,13 +8,20 @@ internal class CakeConsoleArguments : ICakeArguments
 
     public CakeConsoleArguments(IEnumerable<string> args)
     {
-        // very naive argument parsing.
-        // send help
-        arguments = args.Select(a => a.Split("="))
-            .ToDictionary(
-                pair => pair[0].ToLowerInvariant().TrimStart('-'),
-                pair => (ICollection<string>)[pair.Length > 1 ? pair[1] : "true"]
-            );
+        arguments = new Dictionary<string, ICollection<string>>();
+        foreach (var arg in args)
+        {
+            // Only the first '=' separates the option name from its value.
+            var pair = arg.Split('=', 2);
+            var name = pair[0].TrimStart('-').ToLowerInvariant();
+            if (!arguments.TryGetValue(name, out var values))
+            {
+                values = [];
+                arguments.Add(name, values);
+            }
+
+            values.Add(pair.Length == 2 ? pair[1] : "true");
+        }
     }
 
     public CakeConsoleArguments(
