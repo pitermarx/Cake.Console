@@ -46,6 +46,7 @@ host.Task("Test")
         [
             "unknown",
             "host",
+            "hostargs --item=a=b -ITEM=c-d --tone-down --empty=",
             "cli",
             "cli --target=task2",
             "cli --target=task1 -v=Diagnostic",

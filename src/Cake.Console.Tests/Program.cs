@@ -7,6 +7,7 @@ using Cake.Core;
 var message = args.FirstOrDefault() switch
 {
     "host" => BuildHost(),
+    "hostargs" => HostArguments(),
     "cli" => RunCli(),
     var action => $"action '{action ?? "null"}' not defined",
 };
@@ -25,6 +26,16 @@ string BuildHost()
     host.RunTarget("Task1");
 
     return "OK";
+}
+
+string HostArguments()
+{
+    var host = new CakeHostBuilder().BuildHost(args.Skip(1));
+    var arguments = host.Context.Arguments.GetArguments();
+    return string.Join(
+        Environment.NewLine,
+        arguments.Select(a => $"{a.Key}={string.Join(",", a.Value)}")
+    );
 }
 
 string RunCli()
